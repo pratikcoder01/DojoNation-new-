@@ -1,0 +1,102 @@
+.card {
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-bg-input);
+    margin-bottom: var(--spacing-lg);
+}
+
+.header {
+    padding: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-input);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+}
+
+.userInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.userName {
+    font-weight: 600;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+}
+
+.userMeta {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.videoContainer {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background-color: black;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.playButton {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background-color: rgba(239, 68, 68, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.playButton:hover {
+    transform: scale(1.1);
+}
+
+.actions {
+    padding: var(--spacing-md);
+    display: flex;
+    gap: var(--spacing-lg);
+    border-top: 1px solid var(--color-bg-input);
+}
+
+.actionButton {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    transition: color var(--transition-fast);
+}
+
+.actionButton:hover {
+    color: var(--color-text-primary);
+}
+
+.actionButton.liked {
+    color: var(--color-primary);
+}
+
+.description {
+    padding: 0 var(--spacing-md) var(--spacing-md);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}

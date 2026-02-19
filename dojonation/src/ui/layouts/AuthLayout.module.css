@@ -1,0 +1,68 @@
+.container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.brandSection {
+    display: none;
+    flex: 1;
+    background-color: var(--color-bg-card);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-2xl);
+    border-right: 1px solid var(--color-bg-input);
+}
+
+.brandSection h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.brandSection p {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+}
+
+.formSection {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--spacing-lg);
+    background-color: var(--color-bg-app);
+}
+
+.content {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.header h2 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-text-primary);
+}
+
+.header p {
+    color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) {
+    .brandSection {
+        display: flex;
+    }
+}
