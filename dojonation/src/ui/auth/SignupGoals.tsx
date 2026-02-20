@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSignup } from './SignupContext';
+import { useSignupFlow } from './useSignupFlow';
 import { Button } from '../components/Button';
 import { Check } from 'lucide-react';
 
@@ -16,9 +17,9 @@ const GOALS = [
 export const SignupGoals: React.FC = () => {
     const navigate = useNavigate();
     const { data, updateData } = useSignup();
+    const { createAccount, isLoading, error, clearError } = useSignupFlow();
     const [selectedGoals, setSelectedGoals] = useState<string[]>(data.goals || []);
     const [acceptedCode, setAcceptedCode] = useState(data.acceptCodeOfRespect || false);
-    const [isLoading, setIsLoading] = useState(false);
 
     const toggleGoal = (goal: string) => {
         setSelectedGoals(prev =>
@@ -30,14 +31,14 @@ export const SignupGoals: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setIsLoading(true);
+        clearError();
         updateData({ goals: selectedGoals, acceptCodeOfRespect: acceptedCode });
 
-        // Simulate API registration
-        setTimeout(() => {
-            setIsLoading(false);
+        const { success } = await createAccount();
+        
+        if (success) {
             navigate('/app/home');
-        }, 2000);
+        }
     };
 
     return (
@@ -99,6 +100,12 @@ export const SignupGoals: React.FC = () => {
                         </span>
                     </label>
                 </div>
+
+                {error && (
+                    <div className="text-red-500 text-sm text-center bg-red-500/10 p-3 rounded-lg border border-red-500/20">
+                        {error}
+                    </div>
+                )}
 
                 <div className="flex gap-4 mt-2">
                     <Button type="button" variant="ghost" fullWidth onClick={() => navigate(-1)}>

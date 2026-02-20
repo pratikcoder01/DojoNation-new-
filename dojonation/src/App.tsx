@@ -1,6 +1,8 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { AuthProvider } from './contexts/AuthContext';
 import { AuthLayout } from './ui/layouts/AuthLayout';
 import { AppLayout } from './ui/layouts/AppLayout';
+import { ProtectedRoute, PublicOnlyRoute } from './components/ProtectedRoute';
 
 // Auth Screens
 import { Welcome } from './ui/auth/Welcome';
@@ -27,39 +29,41 @@ import { Settings } from './ui/app/Settings';
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/auth/welcome" replace />} />
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Navigate to="/auth/welcome" replace />} />
 
-        {/* Auth Routes */}
-        <Route path="/auth" element={<AuthLayout />}>
-          <Route path="welcome" element={<Welcome />} />
-          <Route path="signin" element={<Signin />} />
-          <Route path="signup" element={<SignupProvider><Outlet /></SignupProvider>}>
-            <Route path="basic" element={<SignupBasic />} />
-            <Route path="karate" element={<SignupKarate />} />
-            <Route path="dojo" element={<SignupDojo />} />
-            <Route path="goals" element={<SignupGoals />} />
+          {/* Auth Routes */}
+          <Route path="/auth" element={<PublicOnlyRoute><AuthLayout /></PublicOnlyRoute>}>
+            <Route path="welcome" element={<Welcome />} />
+            <Route path="signin" element={<Signin />} />
+            <Route path="signup" element={<SignupProvider><Outlet /></SignupProvider>}>
+              <Route path="basic" element={<SignupBasic />} />
+              <Route path="karate" element={<SignupKarate />} />
+              <Route path="dojo" element={<SignupDojo />} />
+              <Route path="goals" element={<SignupGoals />} />
+            </Route>
           </Route>
-        </Route>
 
-        {/* App Routes */}
-        <Route path="/app" element={<AppLayout />}>
-          <Route path="home" element={<Home />} />
-          <Route path="train" element={<Training />} />
-          <Route path="fight-iq" element={<FightIQ />} />
-          <Route path="challenges" element={<Challenges />} />
-          <Route path="sensei" element={<SenseiDashboard />} />
-          <Route path="map" element={<DojoMap />} />
-          <Route path="mind" element={<Mind />} />
-          <Route path="notifications" element={<Notifications />} />
-          <Route path="settings" element={<Settings />} />
-          <Route path="belt-tracker" element={<BeltTracker />} />
-          <Route path="messages" element={<Messages />} />
-          <Route path="profile" element={<Profile />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+          {/* App Routes */}
+          <Route path="/app" element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
+            <Route path="home" element={<Home />} />
+            <Route path="train" element={<Training />} />
+            <Route path="fight-iq" element={<FightIQ />} />
+            <Route path="challenges" element={<Challenges />} />
+            <Route path="sensei" element={<SenseiDashboard />} />
+            <Route path="map" element={<DojoMap />} />
+            <Route path="mind" element={<Mind />} />
+            <Route path="notifications" element={<Notifications />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="belt-tracker" element={<BeltTracker />} />
+            <Route path="messages" element={<Messages />} />
+            <Route path="profile" element={<Profile />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

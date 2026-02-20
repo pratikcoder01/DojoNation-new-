@@ -3,24 +3,39 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { Mail, Lock } from 'lucide-react';
 import { Button } from '../components/Button';
 import { Input } from '../components/Input';
+import { supabase } from '../../lib/supabase';
 import styles from './Signin.module.css';
 
 export const Signin: React.FC = () => {
     const navigate = useNavigate();
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
+    const [formData, setFormData] = useState({
+        email: '',
+        password: ''
+    });
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsLoading(true);
         setError('');
 
-        // Simulate API call
-        setTimeout(() => {
-            setIsLoading(false);
-            // For demo purposes, just navigate to home
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+            email: formData.email,
+            password: formData.password,
+        });
+        
+        if (signInError) {
+            setError(signInError.message);
+        } else {
             navigate('/app/home');
-        }, 1500);
+        }
+        
+        setIsLoading(false);
     };
 
     return (
@@ -33,15 +48,21 @@ export const Signin: React.FC = () => {
             <form className={styles.form} onSubmit={handleSubmit}>
                 <div className={styles.inputs}>
                     <Input
+                        name="email"
                         placeholder="Email Address"
                         type="email"
                         leftIcon={<Mail size={18} />}
+                        value={formData.email}
+                        onChange={handleChange}
                         required
                     />
                     <Input
+                        name="password"
                         placeholder="Password"
                         type="password"
                         leftIcon={<Lock size={18} />}
+                        value={formData.password}
+                        onChange={handleChange}
                         required
                     />
                 </div>
